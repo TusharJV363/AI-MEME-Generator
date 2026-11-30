@@ -1,6 +1,4 @@
 // ─────────────────────────────────────────────────────────────────────────────
-//  LOCAL DEV BACKEND  —  not part of the Week 1 frontend curriculum.
-//
 //  This process only runs locally (`npm run dev`), where Vite proxies /api to
 //  it. In production the same logic is served by api/memes.js as a Vercel
 //  Function — both share server/memes-core.js.
