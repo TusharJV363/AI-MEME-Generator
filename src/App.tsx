@@ -57,9 +57,7 @@ function App() {
 
       <footer className="app-footer">
         <p>
-          Speak your mind though memes |  
-          {/* Captions by AI via OpenRouter · */}
-           Thy choice speaketh.
+          Speak your mind though memes 
         </p>
       </footer>
     </div>
