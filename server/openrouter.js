@@ -11,8 +11,8 @@
 //  so the text actually fits the format (that's what viral memes do).
 // ─────────────────────────────────────────────────────────────────────────────
 const ENDPOINT =
-    process.env.ENDPOINT ||
-    'https://openrouter.ai/api/v1/chat/completions'
+  process.env.ENDPOINT ||
+  'https://openrouter.ai/api/v1/chat/completions'
 
 // NOTE: OpenRouter's free catalog changes often. If these all 404, run
 // `GET https://openrouter.ai/api/v1/models` and swap in current `:free` ids
@@ -45,6 +45,12 @@ export async function generateMemeTexts(theme, templates) {
         return normalize(texts, templates.length)
       }
     } catch (err) {
+      console.error('[OpenRouter] Model failed:', {
+        model,
+        message: err.message,
+        cause: err.cause?.message
+      })
+
       lastError = err
     }
   }
@@ -110,7 +116,17 @@ async function callModel(apiKey, model, prompt) {
 
   // fetch does NOT throw on 4xx/5xx — check res.ok yourself (Week 1, Slide 22).
   if (!res.ok) {
-    throw new Error(`OpenRouter responded ${res.status} for ${model}`)
+    const errorBody = await res.text()
+
+    console.error('[OpenRouter] API error:', {
+      model,
+      status: res.status,
+      response: errorBody.slice(0, 500)
+    })
+
+    throw new Error(
+      `OpenRouter responded ${res.status} for ${model}`
+    )
   }
 
   const data = await res.json()
