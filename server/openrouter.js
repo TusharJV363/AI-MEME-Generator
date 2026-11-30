@@ -45,13 +45,24 @@ export async function generateMemeTexts(theme, templates) {
         return normalize(texts, templates.length)
       }
     } catch (err) {
-      console.error('[OpenRouter] Model failed:', {
-        model,
+      const status = err.status ?? 502
+
+      console.error('[/api/memes] failed:', {
         message: err.message,
-        cause: err.cause?.message
+        cause: err.cause?.message,
+        stack: err.stack
       })
 
-      lastError = err
+      return res.status(status).json({
+        error: 'Failed to generate memes',
+        debug: {
+          type: err.name,
+          reason: err.message?.match(/OpenRouter responded \d+/)?.[0]
+            ?? (err.message?.includes('Failed to parse URL')
+              ? 'Invalid endpoint URL'
+              : 'Check server logs')
+        }
+      })
     }
   }
   throw lastError ?? new Error('No meme text returned by any model')
