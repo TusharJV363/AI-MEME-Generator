@@ -93,6 +93,7 @@ function buildPrompt(theme, templates) {
 async function callModel(apiKey, model, prompt) {
   const res = await fetch(ENDPOINT, {
     method: 'POST',
+    signal: AbortSignal.timeout(20000),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
