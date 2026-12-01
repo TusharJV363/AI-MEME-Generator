@@ -17,7 +17,7 @@ const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
 // (or set OPENROUTER_MODEL in .env).
 // Ordered by Hinglish quality (bigger models = more coherent desi humour).
 const FREE_MODELS = [
-  OPENROUTER_MODEL, // optional override from .env
+  // OPENROUTER_MODEL, // optional override from .env
   'nvidia/nemotron-3-super-120b-a12b:free',
   'google/gemma-4-31b-it:free',
   'openai/gpt-oss-20b:free',
