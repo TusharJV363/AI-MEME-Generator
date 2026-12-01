@@ -3,13 +3,16 @@
 //  it. In production the same logic is served by api/memes.js as a Vercel
 //  Function — both share server/memes-core.js.
 //
+//  This process only runs locally (`npm run dev`), where Vite proxies /api to
+//  it. In production the same logic is served by api/memes.js as a Vercel
+//  Function — both share server/memes-core.js.
+//
 //  Contract the frontend depends on:
 //    POST /api/memes   body: { category }   ->   { memes: [{ id, imageUrl, caption }] }
 // ─────────────────────────────────────────────────────────────────────────────
 import 'dotenv/config'
 import express from 'express'
 import { createMemes } from './memes-core.js'
-
 
 const app = express()
 app.use(express.json())
