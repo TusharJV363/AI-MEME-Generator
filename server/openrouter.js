@@ -10,7 +10,7 @@
 //  model exactly which meme template each line is for, and its joke structure,
 //  so the text actually fits the format (that's what viral memes do).
 // ─────────────────────────────────────────────────────────────────────────────
-// const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
+const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
 
 // NOTE: OpenRouter's free catalog changes often. If these all 404, run
 // `GET https://openrouter.ai/api/v1/models` and swap in current `:free` ids
@@ -85,7 +85,7 @@ function buildPrompt(theme, templates) {
 }
 
 async function callModel(apiKey, model, prompt) {
-  const res = await fetch(process.env.ENDPOINT, {
+  const res = await fetch(ENDPOINT, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
