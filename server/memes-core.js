@@ -1,5 +1,4 @@
 // ─────────────────────────────────────────────────────────────────────────────
-//  Shared meme-generation logic — framework agnostic on purpose.
 //
 //  Two entry points call into this, so the behaviour is identical in both:
 //    • server/index.js  → Express, used locally by `npm run dev`
