@@ -27,11 +27,17 @@ export default async function handler(req, res) {
     return res.status(200).json({ memes })
   } catch (err) {
     const status = err.status ?? 502
-    if (status >= 500) {
-      console.error('[/api/memes] failed:', err.message)
-    }
+
+    console.error('[/api/memes] failed:', {
+        message: err.message,
+        cause: err.cause?.message,
+        stack: err.stack
+    })
+
     return res.status(status).json({
-      error: status === 400 ? err.message : 'Failed to generate memes',
+        error: status === 400
+            ? err.message
+            : 'Failed to generate memes'
     })
   }
 }
