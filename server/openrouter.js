@@ -10,16 +10,14 @@
 //  model exactly which meme template each line is for, and its joke structure,
 //  so the text actually fits the format (that's what viral memes do).
 // ─────────────────────────────────────────────────────────────────────────────
-const ENDPOINT =
-  process.env.ENDPOINT ||
-  'https://openrouter.ai/api/v1/chat/completions'
+const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
 
 // NOTE: OpenRouter's free catalog changes often. If these all 404, run
 // `GET https://openrouter.ai/api/v1/models` and swap in current `:free` ids
 // (or set OPENROUTER_MODEL in .env).
 // Ordered by Hinglish quality (bigger models = more coherent desi humour).
 const FREE_MODELS = [
-  process.env.OPENROUTER_MODEL, // optional override from .env
+  OPENROUTER_MODEL, // optional override from .env
   'nvidia/nemotron-3-super-120b-a12b:free',
   'google/gemma-4-31b-it:free',
   'openai/gpt-oss-20b:free',
@@ -30,7 +28,7 @@ const FREE_MODELS = [
 
 // templates: [{ id, lines, brief }]  ->  [{ top, bottom }] (one per template)
 export async function generateMemeTexts(theme, templates) {
-  const apiKey = process.env.OPEN_ROUTER_API_KEY
+  const apiKey = OPEN_ROUTER_API_KEY
   if (!apiKey) {
     throw new Error('OPEN_ROUTER_API_KEY is missing from .env')
   }
